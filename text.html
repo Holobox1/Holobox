@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holobox - Text</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-image: url('./assets/images/BG - HOLOBOX SAMPLE.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- X Close Button -->
+        <button class="close-button" id="close-button">
+            ×
+        </button>
+        
+        <!-- Pleasure Button (shown first) -->
+        <button class="pleasure-button" id="pleasure-button">
+            <img src="./assets/images/PLEASURE BUTTON - HOLOBOX SAMPLE_.png" alt="Pleasure Button">
+        </button>
+        
+        <!-- Text Box (hidden initially) -->
+        <div class="text-box" id="text-box" style="display: none;">
+            <div class="text-content">
+                <img src="./assets/images/TEXT SAMPLE 001 - HOLOBOX SAMPLE.png" alt="Text Sample 1" class="text-image title">
+                <img src="./assets/images/TEXT SAMPLE 002 - HOLOBOX SAMPLE copy.png" alt="Text Sample 2" class="text-image description">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const closeButton = document.getElementById('close-button');
+        const pleasureButton = document.getElementById('pleasure-button');
+        const textBox = document.getElementById('text-box');
+        
+        // Pleasure button functionality - show text box
+        pleasureButton.addEventListener('click', function() {
+             console.log('Pleasure button clicked - showing text box');
+             pleasureButton.style.display = 'none';
+             
+             const textBox = document.getElementById('text-box');
+             textBox.style.display = 'block';
+             
+             setTimeout(() => {
+                 textBox.classList.add('fade-in');
+             }, 100);
+         });
+        
+        // Close button functionality - navigate back to video page
+        closeButton.addEventListener('click', () => {
+            console.log('Close button clicked - navigating back to video page');
+            window.location.href = 'video.html';
+        });
+    </script>
+</body>
+</html>

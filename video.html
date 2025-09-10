@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holobox - Video</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="video-container">
+            <video id="main-video" autoplay loop>
+                <source src="./assets/videos/002_IQOSLOOP.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            
+            <button class="start-button" id="start-button">
+                <img src="./assets/images/BUTTON - HOLOBOX SAMPLE.png" alt="Start Button">
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Ensure video plays automatically
+        const video = document.getElementById('main-video');
+        const startButton = document.getElementById('start-button');
+
+        // Aggressive autoplay with sound
+        function forceVideoPlay() {
+            video.muted = false;
+            video.volume = 1.0;
+            video.play().catch(e => {
+                console.log('Autoplay blocked, retrying:', e);
+                // Retry after a short delay
+                setTimeout(() => {
+                    video.muted = false;
+                    video.volume = 1.0;
+                    video.play();
+                }, 200);
+            });
+        }
+
+        // Multiple event listeners to ensure autoplay
+        video.addEventListener('loadeddata', forceVideoPlay);
+        video.addEventListener('canplay', forceVideoPlay);
+        video.addEventListener('canplaythrough', forceVideoPlay);
+        
+        // Ensure video starts on page load
+        window.addEventListener('load', () => {
+            setTimeout(forceVideoPlay, 100);
+        });
+        
+        // Immediate attempt
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(forceVideoPlay, 50);
+        });
+        
+        // Fallback - try every second for the first 5 seconds
+        let attempts = 0;
+        const autoplayInterval = setInterval(() => {
+            if (video.paused && attempts < 5) {
+                console.log('Video paused, attempting to play again...');
+                forceVideoPlay();
+                attempts++;
+            } else {
+                clearInterval(autoplayInterval);
+            }
+        }, 1000);
+
+        // Start button functionality - navigate to text page
+        startButton.addEventListener('click', () => {
+            console.log('Start button clicked - navigating to text page');
+            window.location.href = 'text.html';
+        });
+    </script>
+</body>
+</html>

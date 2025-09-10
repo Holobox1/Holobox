@@ -1,0 +1,192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 1920px;
+    height: 1080px;
+    background-color: #000;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#main-video {
+    width: 100vh;
+    height: 100vw;
+    object-fit: cover;
+    transform: rotate(90deg);
+    transform-origin: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -50vw;
+    margin-left: -50vh;
+}
+
+.start-button {
+    position: fixed;    
+    top: 50%;
+    left: 35%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.3s ease;
+}
+
+.start-button img {
+    width: 250px;
+    height: auto;
+    display: block;
+}
+
+.start-button:hover {
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.1);
+}
+
+/* Pleasure Button Styles */
+.pleasure-button {
+    position: fixed;
+    top: 50%;
+    left: 17%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.3s ease;
+}
+
+.pleasure-button img {
+    width: 250px;
+    height: auto;
+    display: block;
+}
+
+.pleasure-button:hover {
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.1);
+}
+
+/* Close Button Styles */
+.close-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid #333;
+    font-size: 32px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    transition: all 0.3s ease;
+}
+
+.close-button:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.1);
+}
+
+/* Text Box Styles */
+.text-box {
+    position: fixed;
+    top: 20%;
+    left: 40%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    width: 500px;
+    height: 600px;
+    background-image: url('./assets/images/TEXT BOX - HOLOBOX SAMPLE.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 15;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.text-content {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 15px 50px 15px 15px;
+    box-sizing: border-box;
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+
+.text-content h2 {
+    margin: 0 0 15px 0;
+    font-size: 24px;    
+    font-weight: bold;
+    text-align: center;
+    color: #2c5f5f;
+}
+
+.text-content p {
+    margin: 0 0 15px 0;
+    line-height: 1.6;
+    font-size: 14px;    
+    text-align: justify;
+}
+
+/* Custom scrollbar for text content */
+.text-content::-webkit-scrollbar {
+    width: 25px;
+}
+
+.text-content::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 12px;
+}
+
+.text-content::-webkit-scrollbar-thumb {
+    background: url('./assets/images/SCROLL - HOLOBOX SAMPLE.png') no-repeat top;
+    background-size: contain;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background-clip: content-box;
+}
+
+
+
+/* Text Image Styles */
+.text-image {
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.text-image.title {
+    width: 70%;
+}
+
+.text-image.description {
+    width: 90%;
+    padding-left: 10%;
+    padding-top: 10%;
+}
